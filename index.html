@@ -90,7 +90,7 @@ function loop() {
   if (isFinite(d)) snrSmooth = snrSmooth * 0.92 + d * 0.08;
 
   const t = Math.min(1, Math.max(0, (snrSmooth - CFG.SNR_FAR) / (CFG.SNR_NEAR - CFG.SNR_FAR)));
-  const dist = Math.round(CFG.MAX_M * (1 - t));
+  const dist = Math.pow(Math.round(CFG.MAX_M * (1 - t)), 3);
   const words = ["Glacial", "Froid", "Tiède", "Chaud", "Brûlant"];
   const word = words[Math.min(4, Math.floor(t * 5))];
   const hue = 215 - 215 * t;                                   // bleu -> rouge
