@@ -32,9 +32,9 @@
 const CFG = {
   FIREBASE: "https://radar-ff1fd-default-rtdb.europe-west1.firebasedatabase.app/sonar.json",
   FREQ: 19000,     // Hz, doit être < 22000 (iPhone échantillonne souvent à 48 kHz, parfois 44,1)
-  SNR_FAR: 4,      // dB de "signal au-dessus du bruit" = très loin  (à calibrer sur place avec #debug)
-  SNR_NEAR: 30,    // dB = collé à l'enceinte
-  MAX_M: 25,       // distance fictive affichée au plus loin
+  SNR_FAR: 8,      // dB de "signal au-dessus du bruit" = très loin  (à calibrer sur place avec #debug)
+  SNR_NEAR: 48,    // dB = collé à l'enceinte
+  MAX_M: 12,       // distance fictive affichée au plus loin
   FOUND_MSG: "Signal verrouillé.<br>Tu y es."  // message final (à personnaliser)
 };
 
