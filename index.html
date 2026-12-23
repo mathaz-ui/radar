@@ -80,7 +80,16 @@ function band(lo, hi, useMax) {
   if (!n) return -140;
   return useMax ? m : s / n;
 }
-
+async function onFound() {
+  $("hud").innerHTML = `<div id="word" style="color:#4cd964">${CFG.FOUND_MSG}</div><div id="reveal" style="font-size:28px;font-weight:700;margin-top:10px"></div>`;
+  send({found: true});                       // prévient l'ordi : il coupe le son et envoie le mot de passe
+  const timer = setInterval(async () => {
+    try {
+      const r = await (await fetch(CFG.FIREBASE)).json();
+      if (r && r.reveal) { $("reveal").textContent = r.reveal; clearInterval(timer); }
+    } catch (e) {}
+  }, 1000);
+}
 function loop() {
   analyser.getFloatFrequencyData(buf);
   const f = CFG.FREQ;
@@ -108,7 +117,7 @@ function loop() {
 
   if (t > 0.97) {
     foundSince = foundSince || performance.now();
-    if (performance.now() - foundSince > 1500) { $("hud").innerHTML = `<div id="word" style="color:#4cd964">${CFG.FOUND_MSG}</div>`; 
+    if (performance.now() - foundSince > 1500) { onFound(); 
       return; }
   } else foundSince = 0;
   requestAnimationFrame(loop);
