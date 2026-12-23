@@ -65,7 +65,7 @@ $("go").onclick = async () => {
   $("intro").style.display = "none";
   $("hud").style.display = "flex";
   send({active: true, freq: CFG.FREQ, beat: Date.now()});
-  setInterval(() => send({active: true, beat: Date.now()}), 4000);   // "battement" : l'ordi coupe sans lui
+  window.beat = setInterval(() => send({active: true, beat: Date.now()}), 4000); //setInterval(() => send({active: true, beat: Date.now()}), 4000);   // "battement" : l'ordi coupe sans lui
   addEventListener("pagehide", () => send({active: false}, true));
   document.addEventListener("visibilitychange", () => send({active: !document.hidden, beat: Date.now()}));
   loop();
@@ -117,7 +117,8 @@ function loop() {
 
   if (t > 0.97) {
     foundSince = foundSince || performance.now();
-    if (performance.now() - foundSince > 1500) { onFound();return; }
+    if (performance.now() - foundSince > 1500) { clearInterval(window.beat);
+      send({active: false});onFound();return; }
   } else foundSince = 0;
   requestAnimationFrame(loop);
 }
