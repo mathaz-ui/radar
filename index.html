@@ -108,7 +108,7 @@ function loop() {
 
   if (t > 0.97) {
     foundSince = foundSince || performance.now();
-    if (performance.now() - foundSince > 1500) { //$("hud").innerHTML = `<div id="word" style="color:#4cd964">${CFG.FOUND_MSG}</div>`; 
+    if (performance.now() - foundSince > 1500) { $("hud").innerHTML = `<div id="word" style="color:#4cd964">${CFG.FOUND_MSG}</div>`; 
       return; }
   } else foundSince = 0;
   requestAnimationFrame(loop);
